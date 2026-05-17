@@ -76,6 +76,7 @@ def main(input_directory: Path, pattern: str, no_cache: bool, pretend: bool):
         # Skip the track if we find it in cache, and we haven't specified to bypass cache
         if relative_track_path in cached_tracks and not no_cache:
             logger.info(f"Skipping {relative_track_path} (found in cache).")
+            time.sleep(0.1)
             continue
 
         if not pretend:
@@ -92,7 +93,7 @@ def main(input_directory: Path, pattern: str, no_cache: bool, pretend: bool):
 
 
 if __name__ == "__main__":
-    logging.basicConfig(level=logging.INFO)
+    # logging.basicConfig(level=logging.INFO)
     # Redirect logger to TQDM output
-    with logging_redirect_tqdm():
-        main()
+    # with logging_redirect_tqdm():
+    main()
