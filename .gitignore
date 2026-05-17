@@ -221,3 +221,5 @@ __marimo__/
 
 # Cache files
 cache.txt
+
+.DS_Store

@@ -1,20 +1,21 @@
 """This script renames the album metadata field to the parent folder of the file"""
 
-import logging
-import time
 from pathlib import Path
 
 import click
 from tqdm import tqdm
-from tqdm.contrib.logging import logging_redirect_tqdm
 
 from util.logger import logger
 
-CACHE_FILE_PATH = "cache.txt"
+CACHE_FILE_PATH = Path("cache.txt")
 
 
 def get_cached_tracks() -> list[Path]:
     """Get a list of tracks that have already been processed."""
+
+    if not CACHE_FILE_PATH.exists():
+        CACHE_FILE_PATH.touch()
+
     with open(CACHE_FILE_PATH, "r") as cache_file:
         lines = [Path(line.rstrip()) for line in cache_file]
     return lines
@@ -22,7 +23,6 @@ def get_cached_tracks() -> list[Path]:
 
 def process_track(track_path: Path) -> None:
     """Process a track, that is, modify the metadata of the provided track."""
-    logger.warning(f"pretending to process {track_path}...")
     pass
 
 
@@ -35,11 +35,6 @@ def add_track_to_cache(relative_track_path: Path) -> None:
 def get_tracks(input_directory: Path, pattern: str) -> list[Path]:
     """Get an iterator over the tracks to process from a source directory."""
     return list(input_directory.glob(pattern))
-
-
-def get_relative_path(path: Path, base_path: Path) -> Path:
-    """Get the path part relative to the provided base path."""
-    return path.relative_to(base_path)
 
 
 @click.command()
@@ -75,19 +70,21 @@ def main(input_directory: Path, pattern: str, no_cache: bool, pretend: bool):
 
         # Skip the track if we find it in cache, and we haven't specified to bypass cache
         if relative_track_path in cached_tracks and not no_cache:
-            logger.info(f"Skipping {relative_track_path} (found in cache).")
-            time.sleep(0.1)
+            logger.info(f"Skipping '{relative_track_path}' (found in cache).")
             continue
 
-        if not pretend:
+        if pretend:
+            logger.info(f"Pretending to process '{relative_track_path}'.")
+        else:
             try:
                 process_track(track_path)
                 add_track_to_cache(relative_track_path)
-                logger.info(f"Successfully modified metadata for {relative_track_path}")
+                logger.info(
+                    f"Successfully modified metadata for '{relative_track_path}'"
+                )
             except:
-                logger.error(f"An error occurred processing {relative_track_path}")
+                logger.error(f"An error occurred processing '{relative_track_path}'")
                 continue
-        time.sleep(0.1)
 
     pass
 
