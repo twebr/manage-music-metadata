@@ -3,6 +3,7 @@
 from pathlib import Path
 
 import click
+import music_tag
 from tqdm import tqdm
 
 from util.logger import logger
@@ -23,7 +24,9 @@ def get_cached_tracks() -> list[Path]:
 
 def process_track(track_path: Path) -> None:
     """Process a track, that is, modify the metadata of the provided track."""
-    pass
+    f = music_tag.load_file(track_path)
+    f["album"] = track_path.parent.name
+    f.save()
 
 
 def add_track_to_cache(relative_track_path: Path) -> None:
@@ -33,7 +36,7 @@ def add_track_to_cache(relative_track_path: Path) -> None:
 
 
 def get_tracks(input_directory: Path, pattern: str) -> list[Path]:
-    """Get an iterator over the tracks to process from a source directory."""
+    """Get a list of tracks to process from a given input directory."""
     return list(input_directory.glob(pattern))
 
 
@@ -82,8 +85,10 @@ def main(input_directory: Path, pattern: str, no_cache: bool, pretend: bool):
                 logger.info(
                     f"Successfully modified metadata for '{relative_track_path}'"
                 )
-            except:
-                logger.error(f"An error occurred processing '{relative_track_path}'")
+            except Exception as e:
+                logger.error(
+                    f"An error occurred processing '{relative_track_path}': {e}"
+                )
                 continue
 
     pass

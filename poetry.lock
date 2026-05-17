@@ -80,6 +80,23 @@ files = [
 ]
 
 [[package]]
+name = "music-tag"
+version = "0.4.3"
+description = "Simple interface to edit audio file metadata"
+optional = false
+python-versions = "*"
+groups = ["main"]
+files = [
+    {file = "music-tag-0.4.3.tar.gz", hash = "sha256:0aab6e6eeda8df0f5316ec2d2190bd74561b7e03562ab091ce8d5687cdbcfff6"},
+]
+
+[package.dependencies]
+mutagen = "*"
+
+[package.extras]
+artwork = ["Pillow"]
+
+[[package]]
 name = "mutagen"
 version = "1.47.0"
 description = "read and write audio tags for many formats"
@@ -224,4 +241,4 @@ telegram = ["requests"]
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.14"
-content-hash = "bbacef93bec99cd33de78b3a09ceb2d57fbb3c1de73e9d98d5cecd25b557cbdf"
+content-hash = "0d8db1798214e98156b9fe934bbcaccc554e525f139773f6ee1d15fc04a13cdb"
